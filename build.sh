@@ -35,6 +35,13 @@ cat <<EOF >"$BUILD_SCRIPT"
     git clone --filter=blob:none --branch='$GIT_BRANCH' '$FFMPEG_REPO' ffmpeg
     cd ffmpeg
 
+    # Apply xfade-easing patch
+    curl -sL -o xfade-easing.h 'https://raw.githubusercontent.com/scriptituk/xfade-easing/main/src/xfade-easing.h'
+    curl -sL -o vf_xfade.patch 'https://raw.githubusercontent.com/scriptituk/xfade-easing/main/src/vf_xfade.patch'
+    cp -f xfade-easing.h libavfilter/xfade-easing.h
+    patch -b -u -N -p0 -i vf_xfade.patch
+    rm -f xfade-easing.h vf_xfade.patch
+
     ./configure --prefix=/ffbuild/prefix --pkg-config-flags="--static" \$FFBUILD_TARGET_FLAGS \$FF_CONFIGURE \
         --extra-cflags="\$FF_CFLAGS" --extra-cxxflags="\$FF_CXXFLAGS" --extra-libs="\$FF_LIBS" \
         --extra-ldflags="\$FF_LDFLAGS" --extra-ldexeflags="\$FF_LDEXEFLAGS" \
