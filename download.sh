@@ -1,7 +1,10 @@
 #!/bin/bash
 set -xe
 cd "$(dirname "$0")"
-source util/vars.sh dl only
+
+REPO="${GITHUB_REPOSITORY:-btbn/ffmpeg-builds}"
+REPO="${REPO,,}"
+REGISTRY="${REGISTRY_OVERRIDE:-ghcr.io}"
 
 if docker info -f "{{println .SecurityOptions}}" | grep rootless >/dev/null 2>&1; then
     UIDARGS=()
